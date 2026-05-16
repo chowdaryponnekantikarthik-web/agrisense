@@ -1,0 +1,38 @@
+FERTILIZER_DATA = [
+    {"crop": "Rice", "deficiency": "Nitrogen Deficiency", "soil": "Low Nitrogen", "fertilizer": "Urea", "purpose": "Improves leaf growth and green color", "method": "Apply near root zone in split doses"},
+    {"crop": "Rice", "deficiency": "Phosphorus Deficiency", "soil": "Low Phosphorus", "fertilizer": "Single Super Phosphate (SSP)", "purpose": "Promotes root development", "method": "Mix with soil before irrigation"},
+    {"crop": "Rice", "deficiency": "Potassium Deficiency", "soil": "Low Potassium", "fertilizer": "Muriate of Potash (MOP)", "purpose": "Improves disease resistance and grain quality", "method": "Apply around plant base"},
+    {"crop": "Wheat", "deficiency": "Nitrogen Deficiency", "soil": "Low Nitrogen", "fertilizer": "Urea", "purpose": "Supports vegetative growth", "method": "Apply in 2 to 3 split doses"},
+    {"crop": "Wheat", "deficiency": "Phosphorus Deficiency", "soil": "Low Phosphorus", "fertilizer": "Diammonium Phosphate (DAP)", "purpose": "Supports root and shoot growth", "method": "Apply during sowing"},
+    {"crop": "Wheat", "deficiency": "Potassium Deficiency", "soil": "Low Potassium", "fertilizer": "Muriate of Potash (MOP)", "purpose": "Improves strength and yield", "method": "Apply with irrigation"},
+    {"crop": "Maize", "deficiency": "Nitrogen Deficiency", "soil": "Low Nitrogen", "fertilizer": "Urea", "purpose": "Promotes healthy leaf and stem growth", "method": "Top dressing after germination"},
+    {"crop": "Maize", "deficiency": "Phosphorus Deficiency", "soil": "Low Phosphorus", "fertilizer": "DAP", "purpose": "Helps early root development", "method": "Apply at planting stage"},
+    {"crop": "Maize", "deficiency": "Zinc Deficiency", "soil": "Low Zinc", "fertilizer": "Zinc Sulphate", "purpose": "Corrects yellowing and poor growth", "method": "Spray or soil application"},
+    {"crop": "Tomato", "deficiency": "Blossom End Rot", "soil": "Calcium Deficiency", "fertilizer": "Calcium Nitrate", "purpose": "Improves fruit quality", "method": "Foliar spray or drip application"},
+    {"crop": "Tomato", "deficiency": "Nitrogen Deficiency", "soil": "Low Nitrogen", "fertilizer": "Urea", "purpose": "Improves plant growth", "method": "Apply carefully in small doses"},
+    {"crop": "Tomato", "deficiency": "Potassium Deficiency", "soil": "Low Potassium", "fertilizer": "Sulphate of Potash (SOP)", "purpose": "Improves fruit development", "method": "Apply through drip or soil"},
+    {"crop": "Potato", "deficiency": "Nitrogen Deficiency", "soil": "Low Nitrogen", "fertilizer": "Urea", "purpose": "Promotes plant growth", "method": "Apply in split doses"},
+    {"crop": "Potato", "deficiency": "Phosphorus Deficiency", "soil": "Low Phosphorus", "fertilizer": "DAP", "purpose": "Supports tuber development", "method": "Apply at planting"},
+    {"crop": "Potato", "deficiency": "Potassium Deficiency", "soil": "Low Potassium", "fertilizer": "MOP", "purpose": "Improves tuber size and quality", "method": "Apply before earthing up"},
+    {"crop": "Cotton", "deficiency": "Nitrogen Deficiency", "soil": "Low Nitrogen", "fertilizer": "Urea", "purpose": "Supports vegetative growth", "method": "Apply in split doses"},
+    {"crop": "Cotton", "deficiency": "Potassium Deficiency", "soil": "Low Potassium", "fertilizer": "MOP", "purpose": "Improves boll formation", "method": "Apply around root zone"},
+    {"crop": "Cotton", "deficiency": "Magnesium Deficiency", "soil": "Low Magnesium", "fertilizer": "Magnesium Sulphate", "purpose": "Corrects leaf yellowing", "method": "Foliar spray"},
+    {"crop": "Sugarcane", "deficiency": "Nitrogen Deficiency", "soil": "Low Nitrogen", "fertilizer": "Urea", "purpose": "Improves cane growth", "method": "Apply in multiple split doses"},
+    {"crop": "Sugarcane", "deficiency": "Phosphorus Deficiency", "soil": "Low Phosphorus", "fertilizer": "SSP", "purpose": "Supports root growth", "method": "Apply at planting"},
+    {"crop": "Sugarcane", "deficiency": "Potassium Deficiency", "soil": "Low Potassium", "fertilizer": "MOP", "purpose": "Improves cane quality", "method": "Apply with irrigation"},
+    {"crop": "Chili", "deficiency": "Nitrogen Deficiency", "soil": "Low Nitrogen", "fertilizer": "Urea", "purpose": "Promotes vegetative growth", "method": "Apply small split doses"},
+    {"crop": "Chili", "deficiency": "Calcium Deficiency", "soil": "Low Calcium", "fertilizer": "Calcium Nitrate", "purpose": "Improves fruit quality", "method": "Foliar spray"},
+    {"crop": "Chili", "deficiency": "Potassium Deficiency", "soil": "Low Potassium", "fertilizer": "SOP", "purpose": "Improves fruit size and color", "method": "Apply through drip"},
+    {"crop": "Groundnut", "deficiency": "Calcium Deficiency", "soil": "Low Calcium", "fertilizer": "Gypsum", "purpose": "Helps pod formation", "method": "Apply near root zone"},
+    {"crop": "Groundnut", "deficiency": "Phosphorus Deficiency", "soil": "Low Phosphorus", "fertilizer": "SSP", "purpose": "Promotes root growth", "method": "Apply during sowing"},
+    {"crop": "Banana", "deficiency": "Nitrogen Deficiency", "soil": "Low Nitrogen", "fertilizer": "Urea", "purpose": "Improves leaf growth", "method": "Apply in split doses"},
+    {"crop": "Banana", "deficiency": "Potassium Deficiency", "soil": "Low Potassium", "fertilizer": "MOP", "purpose": "Improves fruit quality and yield", "method": "Apply monthly in recommended dose"},
+    {"crop": "Banana", "deficiency": "Magnesium Deficiency", "soil": "Low Magnesium", "fertilizer": "Magnesium Sulphate", "purpose": "Corrects leaf chlorosis", "method": "Foliar spray"},
+    {"crop": "Mango", "deficiency": "Zinc Deficiency", "soil": "Low Zinc", "fertilizer": "Zinc Sulphate", "purpose": "Improves leaf health and fruit set", "method": "Foliar spray"},
+    {"crop": "Mango", "deficiency": "Iron Deficiency", "soil": "Low Iron", "fertilizer": "Ferrous Sulphate", "purpose": "Corrects yellow leaves", "method": "Soil or foliar application"},
+    {"crop": "Grapes", "deficiency": "Potassium Deficiency", "soil": "Low Potassium", "fertilizer": "SOP", "purpose": "Improves fruit quality", "method": "Apply through fertigation"},
+    {"crop": "Grapes", "deficiency": "Magnesium Deficiency", "soil": "Low Magnesium", "fertilizer": "Magnesium Sulphate", "purpose": "Corrects leaf yellowing", "method": "Foliar spray fertilizer"}
+]
+
+def get_all_fertilizers():
+    return FERTILIZER_DATA

@@ -1,0 +1,7 @@
+Flask
+requests
+opencv-python
+Pillow
+numpy
+pandas
+tensorflow

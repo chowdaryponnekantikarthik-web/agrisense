@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Fertilizer Guide - AgriSense{% endblock %}
+{% block header %}Fertilizer & Soil Recommendations{% endblock %}
+
+{% block content %}
+<div class="glass-panel" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+        <div>
+            <h2><i class="fa-solid fa-flask" style="color: var(--accent-main); margin-right: 10px;"></i> Soil Deficiencies & Yield Methods</h2>
+            <p style="color: var(--text-muted); margin-top: 5px;">A comprehensive, scientifically backed guide to correcting heavy crop nutrient deficiencies.</p>
+        </div>
+        
+        <!-- Local Search functionality built previously in base.html automatically binds to this table! -->
+        <p style="font-style: italic; color: var(--accent-main); font-size: 0.9rem;">
+            <i class="fa-solid fa-lightbulb"></i> Use the top-bar search to instantly filter by your crop (e.g. "Mango" or "Nitrogen")
+        </p>
+    </div>
+</div>
+
+<div class="glass-panel" style="overflow-x: auto;">
+    <table class="market-table">
+        <thead>
+            <tr>
+                <th><i class="fa-solid fa-seedling"></i> Crop</th>
+                <th><i class="fa-solid fa-triangle-exclamation"></i> Disease / Deficiency</th>
+                <th><i class="fa-solid fa-mound"></i> Soil Condition</th>
+                <th><i class="fa-solid fa-vial"></i> Recommended Fertilizer</th>
+                <th><i class="fa-solid fa-bullseye"></i> Purpose</th>
+                <th><i class="fa-solid fa-spray-can"></i> Application Method</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in fertilizers %}
+            <tr class="table-row-hover">
+                <td style="font-weight: 600; color: var(--accent-dark);">{{ item.crop }}</td>
+                <td style="color: #c62828; font-weight: 500;">
+                    <span class="status-badge diseased" style="background: rgba(198, 40, 40, 0.1); border-radius:15px; padding: 4px 10px;">
+                        {{ item.deficiency }}
+                    </span>
+                </td>
+                <td>{{ item.soil }}</td>
+                <td style="font-weight: 600; color: var(--accent-main);">{{ item.fertilizer }}</td>
+                <td>{{ item.purpose }}</td>
+                <td style="font-style: italic;">{{ item.method }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+.table-row-hover:hover {
+    background-color: rgba(76, 175, 80, 0.05);
+}
+.market-table th {
+    white-space: nowrap;
+}
+</style>
+{% endblock %}

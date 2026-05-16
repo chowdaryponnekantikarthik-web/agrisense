@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Market Prices - AgriSense{% endblock %}
+{% block header %}Live Market Prices{% endblock %}
+
+{% block content %}
+<div class="market-container glass-panel">
+    <div class="market-header-actions">
+        <h3>Crop Commodities</h3>
+        <button class="btn-secondary"><i class="fa-solid fa-arrows-rotate"></i> Sync Data</button>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="market-table">
+            <thead>
+                <tr>
+                    <th>Crop Name</th>
+                    <th>Current Price (₹/kg)</th>
+                    <th>Market Location</th>
+                    <th>Trend</th>
+                    <th>Last Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for price in prices %}
+                <tr>
+                    <td><strong>{{ price['crop_name'] }}</strong></td>
+                    <td class="price-val">₹{{ "%.2f"|format(price['price_per_kg']) }}</td>
+                    <td>{{ price['market_location'] }}</td>
+                    <td>
+                        {% if loop.index % 2 == 0 %}
+                            <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> High</span>
+                        {% else %}
+                            <span class="trend stable"><i class="fa-solid fa-minus"></i> Stable</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ price['updated_at'].split(' ')[0] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

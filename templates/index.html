@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}AgriSense - Dashboard{% endblock %}
+{% block header %}Welcome to AgriSense{% endblock %}
+
+{% block content %}
+<div class="dashboard-hero">
+    <div class="hero-text">
+        <h2>Smart Farming, Powered by AI</h2>
+        <p>Make data-driven decisions starting today. Monitor crop health, understand market trends, and get accurate local weather predictions all in one unified platform.</p>
+        <a href="/disease" class="btn-primary">Detect Disease Now <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="hero-image-placeholder">
+        <i class="fa-solid fa-seedling"></i>
+    </div>
+</div>
+
+<div class="dashboard-cards">
+    <!-- Card 1 -->
+    <a href="/disease" class="dash-card">
+        <div class="card-icon"><i class="fa-solid fa-microscope"></i></div>
+        <h3>Crop Disease AI</h3>
+        <p>Upload a leaf image to detect diseases instantly with confidence scores and treatments.</p>
+    </a>
+    
+    <!-- Card 2 -->
+    <a href="/weather" class="dash-card">
+        <div class="card-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+        <h3>7-Day Forecast</h3>
+        <p>Plan irrigation and harvesting strictly according to the incoming local environmental conditions.</p>
+    </a>
+
+    <!-- Card 3 -->
+    <a href="/market" class="dash-card">
+        <div class="card-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <h3>Real-time Market Prices</h3>
+        <p>Determine the optimal time to sell produce by tracking trends across regional markets.</p>
+    </a>
+    <!-- Card 4 -->
+    <a href="/finance" class="dash-card">
+        <div class="card-icon"><i class="fa-solid fa-wallet"></i></div>
+        <h3>Farm Finances</h3>
+        <p>Log your farming expenses, manage sales, and instantly track your net profit.</p>
+    </a>
+    
+    <!-- Card 5 -->
+    <a href="/advisor" class="dash-card">
+        <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+        <h3>AI Advisor (ChatGPT)</h3>
+        <p>Chat directly with our intelligent AI to get instant answers about crops, managing pests, and maximizing yields.</p>
+    </a>
+</div>
+{% endblock %}

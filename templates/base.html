@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Agri{% endblock %}</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-leaf logo-icon"></i>
+                <h2>AgriSense</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="{% if request.path == '/' %}active{% endif %}"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="/disease" class="{% if request.path == '/disease' %}active{% endif %}"><i class="fa-solid fa-microscope"></i> Disease AI</a></li>
+                <li><a href="/weather" class="{% if request.path == '/weather' %}active{% endif %}"><i class="fa-solid fa-cloud-sun-rain"></i> Weather Data</a></li>
+                <li><a href="/fertilizer" class="{% if request.path == '/fertilizer' %}active{% endif %}"><i class="fa-solid fa-flask"></i> Fertilizer Guide</a></li>
+                <li><a href="/market" class="{% if request.path == '/market' %}active{% endif %}"><i class="fa-solid fa-chart-line"></i> Market Prices</a></li>
+                <li><a href="/finance" class="{% if request.path == '/finance' %}active{% endif %}"><i class="fa-solid fa-wallet"></i> Farm Finance</a></li>
+                <li><a href="/advisor" class="{% if request.path == '/advisor' %}active{% endif %}"><i class="fa-solid fa-robot"></i> AI Advisor</a></li>
+                <li><a href="/reviews" class="{% if request.path == '/reviews' %}active{% endif %}"><i class="fa-solid fa-comments"></i> User Reviews</a></li>
+            </ul>
+            <div class="sidebar-footer" style="padding-top: 10px;">
+                <!-- Custom Language Dropdown with Search (Moved to Sidebar!) -->
+                <div class="custom-lang-wrapper" style="margin-bottom: 10px;">
+                    <div class="lang-btn" onclick="toggleLangDropdown()" style="width: 100%; justify-content: center; font-size: 0.85rem;">
+                        <i class="fa-solid fa-language" style="color: var(--accent-dark);"></i> 
+                        <span id="currentLang">English</span>
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </div>
+                    <div class="lang-dropdown" id="langDropdown" style="top: auto; bottom: 110%; width: 100%;">
+                        <div class="lang-search-container">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="langSearch" placeholder="Search..." onkeyup="filterLanguages()" autocomplete="off">
+                        </div>
+                        <ul class="lang-list" id="langList">
+                            <li onclick="changeLanguage('en', 'English')">English</li>
+                            <li onclick="changeLanguage('hi', 'हिन्दी (Hindi)')">हिन्दी (Hindi)</li>
+                            <li onclick="changeLanguage('mr', 'मराठी (Marathi)')">मराठी (Marathi)</li>
+                            <li onclick="changeLanguage('ta', 'தமிழ் (Tamil)')">தமிழ் (Tamil)</li>
+                            <li onclick="changeLanguage('te', 'తెలుగు (Telugu)')">తెలుగు (Telugu)</li>
+                            <li onclick="changeLanguage('gu', 'ગુજરાતી (Gujarati)')">ગુજરાતી (Gujarati)</li>
+                            <li onclick="changeLanguage('pa', 'ਪੰਜਾਬੀ (Punjabi)')">ਪੰਜਾਬੀ (Punjabi)</li>
+                            <li onclick="changeLanguage('bn', 'বাংলা (Bengali)')">বাংলা (Bengali)</li>
+                            <li onclick="changeLanguage('kn', 'ಕನ್ನಡ (Kannada)')">ಕನ್ನಡ (Kannada)</li>
+                            <li onclick="changeLanguage('ml', 'മലയാളം (Malayalam)')">മലയാളം (Malayalam)</li>
+                            <li onclick="changeLanguage('es', 'Español (Spanish)')">Español (Spanish)</li>
+                            <li onclick="changeLanguage('fr', 'Français (French)')">Français (French)</li>
+                            <li onclick="changeLanguage('ar', 'العربية (Arabic)')">العربية (Arabic)</li>
+                            <li onclick="changeLanguage('zh-CN', '中文 (Chinese)')">中文 (Chinese)</li>
+                        </ul>
+                    </div>
+                </div>
+                <p>AI for Farmers</p>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1>{% block header %}{% endblock %}</h1>
+                
+                <div class="user-profile">
+                    <div id="google_translate_element" style="display:none;"></div>
+                    <img src="https://ui-avatars.com/api/?name=Farmer&background=4CAF50&color=fff" alt="User Avatar" class="avatar">
+                </div>
+            </header>
+            
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Rate Us Button -->
+    <div class="floating-rate-btn" onclick="openRateModal()">
+        <i class="fa-solid fa-star"></i>
+    </div>
+
+    <!-- Customer Rating Modal -->
+    <div id="rateModal" class="modal-overlay">
+        <div class="modal-content glass-panel" style="backdrop-filter:none;">
+            <span class="close-modal" onclick="closeRateModal()">&times;</span>
+            <i class="fa-solid fa-leaf" style="color: var(--accent-main); font-size: 2rem; margin-bottom: 10px;"></i>
+            <h3>Rate AgriSense</h3>
+            <p>How would you rate your farming utility experience?</p>
+            
+            <div class="star-rating" id="starContainer">
+                <i class="fa-regular fa-star" data-value="1"></i>
+                <i class="fa-regular fa-star" data-value="2"></i>
+                <i class="fa-regular fa-star" data-value="3"></i>
+                <i class="fa-regular fa-star" data-value="4"></i>
+                <i class="fa-regular fa-star" data-value="5"></i>
+            </div>
+            
+            <textarea id="rateComment" placeholder="Any suggestions to improve? (Optional)" rows="3" style="width:100%; border-radius:10px; padding:10px; border:1px solid var(--glass-border); margin-top:15px; font-family:inherit; outline:none; resize:none;"></textarea>
+            
+            <button class="action-btn" style="width:100%; margin-top:15px; background: var(--accent-main);" onclick="submitRating()">Submit Rating</button>
+            <div id="rateSuccessText" style="display:none; color:var(--accent-dark); font-weight:600; margin-top:10px; text-align:center;">Thank you for your feedback!</div>
+        </div>
+    </div>
+    <!-- Custom Language Javascript & Hidden Google Translate -->
+    <script type="text/javascript">
+        // Google Translate Engine (Hidden)
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        // Custom Dropdown UI Logic
+        function toggleLangDropdown() {
+            const dropdown = document.getElementById('langDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function filterLanguages() {
+            const term = document.getElementById('langSearch').value.toLowerCase();
+            const items = document.querySelectorAll('#langList li');
+            items.forEach(li => {
+                li.style.display = li.innerText.toLowerCase().includes(term) ? '' : 'none';
+            });
+        }
+
+        function changeLanguage(langCode, langName) {
+            // Google Translate relies on the googtrans cookie to instantly translate without user clicking.
+            // We set it manually using Javascript.
+            if(langCode === 'en') {
+                document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+                document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${window.location.hostname}`;
+            } else {
+                document.cookie = `googtrans=/en/${langCode}; path=/;`;
+                document.cookie = `googtrans=/en/${langCode}; path=/; domain=${window.location.hostname}`;
+            }
+            
+            localStorage.setItem('agriSelectedLang', langName);
+            window.location.reload();
+        }
+
+        // Maintain selection label and close dropdown on outside click
+        document.addEventListener("DOMContentLoaded", function() {
+            const savedLang = localStorage.getItem('agriSelectedLang');
+            if(savedLang) {
+                document.getElementById('currentLang').innerText = savedLang;
+            }
+
+            document.addEventListener('click', function(event) {
+                const wrapper = document.querySelector('.custom-lang-wrapper');
+                if (wrapper && !wrapper.contains(event.target)) {
+                    document.getElementById('langDropdown').style.display = 'none';
+                }
+            });
+        });
+
+        // Customer Rating & Feedback AI Logic
+        let selectedRating = 0;
+        function openRateModal() {
+            document.getElementById('rateModal').style.display = 'flex';
+        }
+        function closeRateModal() {
+            document.getElementById('rateModal').style.display = 'none';
+        }
+        document.querySelectorAll('.star-rating i').forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.getAttribute('data-value'));
+                document.querySelectorAll('.star-rating i').forEach(s => {
+                    if (parseInt(s.getAttribute('data-value')) <= selectedRating) {
+                        s.classList.remove('fa-regular');
+                        s.classList.add('fa-solid');
+                    } else {
+                        s.classList.remove('fa-solid');
+                        s.classList.add('fa-regular');
+                    }
+                });
+            });
+        });
+
+        function submitRating() {
+            if(selectedRating === 0) return alert("Please select a star rating!");
+            const comment = document.getElementById('rateComment').value;
+            fetch('/api/rate', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({rating: selectedRating, comment: comment})
+            }).then(r => r.json()).then(data => {
+                document.getElementById('rateSuccessText').style.display = 'block';
+                setTimeout(() => {
+                    closeRateModal();
+                    document.getElementById('rateSuccessText').style.display = 'none';
+                    // reset rating visual state
+                    selectedRating = 0;
+                    document.getElementById('rateComment').value = '';
+                    document.querySelectorAll('.star-rating i').forEach(s => {
+                        s.classList.remove('fa-solid');
+                        s.classList.add('fa-regular');
+                    });
+                }, 2000);
+            });
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

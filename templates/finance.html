@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Finances - AgriSense{% endblock %}
+{% block header %}Farm Ledger & Profit Tracker{% endblock %}
+
+{% block content %}
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Summary Widgets -->
+<div class="finance-summary-grid">
+    <div class="glass-panel summary-card">
+        <h3>Total Income</h3>
+        <p class="amount income-text">₹{{ "%.2f"|format(summary['total_income']) }}</p>
+    </div>
+    <div class="glass-panel summary-card">
+        <h3>Total Expenses</h3>
+        <p class="amount expense-text">₹{{ "%.2f"|format(summary['total_expense']) }}</p>
+    </div>
+    <div class="glass-panel summary-card {% if summary['net_profit'] >= 0 %}profit-card{% else %}loss-card{% endif %}">
+        <h3>Net Profit</h3>
+        <p class="amount">₹{{ "%.2f"|format(summary['net_profit']) }}</p>
+    </div>
+</div>
+
+<!-- Tracking Graph -->
+<div class="glass-panel" style="margin-bottom: 2rem;">
+    <h3>Income vs Expenses (Over Time)</h3>
+    <canvas id="financeChart" height="80"></canvas>
+</div>
+
+<!-- Add Transaction Section -->
+<div class="transaction-forms-container">
+    <div class="glass-panel">
+        <h4><i class="fa-solid fa-arrow-trend-down expense-icon"></i> Add Expense</h4>
+        <form action="/finance/add" method="POST" class="tx-form">
+            <input type="hidden" name="t_type" value="expense">
+            <input type="text" name="description" placeholder="e.g. Bought Tractor Fuel" required>
+            <input type="number" step="0.01" name="amount" placeholder="Amount (₹)" required>
+            <select name="category">
+                <option value="Seeds">Seeds</option>
+                <option value="Fertilizer">Fertilizer</option>
+                <option value="Labor">Labor</option>
+                <option value="Fuel/Equipment">Fuel/Equipment</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="submit" class="btn-danger">Log Expense</button>
+        </form>
+    </div>
+
+    <div class="glass-panel">
+        <h4><i class="fa-solid fa-arrow-trend-up income-icon"></i> Add Income</h4>
+        <form action="/finance/add" method="POST" class="tx-form">
+            <input type="hidden" name="t_type" value="income">
+            <input type="text" name="description" placeholder="e.g. Sold Wheat 50kg" required>
+            <input type="number" step="0.01" name="amount" placeholder="Amount (₹)" required>
+            <select name="category">
+                <option value="Crop Sale">Crop Sale</option>
+                <option value="Subsidy">Subsidy</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="submit" class="btn-success">Log Income</button>
+        </form>
+    </div>
+</div>
+
+<!-- Ledger Table -->
+<div class="glass-panel ledger-section">
+    <h3>Transaction History</h3>
+    <table class="market-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tx in transactions %}
+            <tr>
+                <td>{{ tx['date'].split(' ')[0] }}</td>
+                <td>{{ tx['description'] }}</td>
+                <td><span class="badge">{{ tx['category'] }}</span></td>
+                <td>
+                    {% if tx['t_type'] == 'expense' %}
+                        <span class="trend down"><i class="fa-solid fa-minus-circle"></i> Expense</span>
+                    {% else %}
+                        <span class="trend up"><i class="fa-solid fa-plus-circle"></i> Income</span>
+                    {% endif %}
+                </td>
+                <td class="{% if tx['t_type'] == 'income' %}income-text{% else %}expense-text{% endif %}">
+                    ₹{{ "%.2f"|format(tx['amount']) }}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align: center;">No transactions found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .finance-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .summary-card { padding: 1.5rem; text-align: center; }
+    .summary-card h3 { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .summary-card .amount { font-size: 2rem; font-weight: 700; }
+    
+    .income-text { color: var(--accent-dark); }
+    .expense-text { color: var(--danger); }
+    .profit-card { border-left: 5px solid var(--accent-light); }
+    .loss-card { border-left: 5px solid var(--danger); }
+    
+    .transaction-forms-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .tx-form { display: flex; flex-direction: column; gap: 10px; margin-top: 1rem; }
+    .tx-form input, .tx-form select {
+        padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.8);
+    }
+    
+    .btn-success { background: var(--accent-light); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;}
+    .btn-danger { background: var(--danger); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;}
+    .trend.down { color: var(--danger); }
+    
+    .ledger-section { overflow-x: auto; }
+</style>
+
+<script>
+    const chartData = {{ chart_data | tojson }};
+    const ctx = document.getElementById('financeChart').getContext('2d');
+    
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: chartData.labels,
+            datasets: [
+                {
+                    label: 'Income (₹)',
+                    data: chartData.income,
+                    borderColor: '#4caf50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.3
+                },
+                {
+                    label: 'Expenses (₹)',
+                    data: chartData.expense,
+                    borderColor: '#e53935',
+                    backgroundColor: 'rgba(229, 57, 53, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

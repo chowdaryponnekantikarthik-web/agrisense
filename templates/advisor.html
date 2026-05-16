@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Ask AgriSense AI - ChatGPT{% endblock %}
+{% block header %}Farming Intelligence Assistant{% endblock %}
+
+{% block content %}
+<div class="chat-container glass-panel">
+    
+    <div class="chat-header">
+        <i class="fa-solid fa-robot header-bot-icon"></i>
+        <div>
+            <h3>AgriSense ChatGPT</h3>
+            <p>Ask anything about soil, weather, diseases, or financial tracking</p>
+        </div>
+    </div>
+
+    <div class="chat-history" id="chatHistory">
+        <!-- Default Greeting -->
+        <div class="chat-message ai-message">
+            <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="message-bubble">
+                Hello! I am your AI agricultural companion. I can help you diagnose diseases, understand your weather forecasts, or offer tips on crop rotation. What would you like to know today?
+            </div>
+        </div>
+    </div>
+    
+    <div class="chat-input-area">
+        <form id="chatForm">
+            <input type="text" id="userInput" placeholder="e.g., What is the best way to manage tomato pests?" autocomplete="off" required>
+            <button type="submit" class="btn-primary btn-chat"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const chatForm = document.getElementById('chatForm');
+    const userInput = document.getElementById('userInput');
+    const chatHistory = document.getElementById('chatHistory');
+    
+    function appendMessage(isUser, text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `chat-message ${isUser ? 'user-message' : 'ai-message'}`;
+        
+        let avatarIcon = isUser ? '<i class="fa-solid fa-user"></i>' : '<i class="fa-solid fa-robot"></i>';
+        
+        msgDiv.innerHTML = `
+            <div class="message-avatar">${avatarIcon}</div>
+            <div class="message-bubble">${text}</div>
+        `;
+        
+        chatHistory.appendChild(msgDiv);
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+    
+    function appendTypingIndicator() {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'chat-message ai-message typing-indicator-msg';
+        msgDiv.id = 'typingIndicator';
+        msgDiv.innerHTML = `
+            <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="message-bubble">
+                <div class="dot-typing"></div>
+            </div>
+        `;
+        chatHistory.appendChild(msgDiv);
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+        const typingIndicator = document.getElementById('typingIndicator');
+        if (typingIndicator) {
+            typingIndicator.remove();
+        }
+    }
+
+    chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const question = userInput.value.trim();
+        if(!question) return;
+        
+        // Show user message
+        appendMessage(true, question);
+        userInput.value = '';
+        
+        // Lock input and show AI typing
+        userInput.disabled = true;
+        chatForm.querySelector('button').disabled = true;
+        appendTypingIndicator();
+        
+        try {
+            // Send request to Flask backend
+            const response = await fetch('/advisor/ask', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ question: question })
+            });
+            
+            const data = await response.json();
+            
+            removeTypingIndicator();
+            appendMessage(false, data.answer);
+            
+        } catch (error) {
+            console.error(error);
+            removeTypingIndicator();
+            appendMessage(false, "Sorry, I am having trouble connecting to the network right now. Please try again later.");
+        } finally {
+            userInput.disabled = false;
+            chatForm.querySelector('button').disabled = false;
+            userInput.focus();
+        }
+    });
+</script>
+{% endblock %}

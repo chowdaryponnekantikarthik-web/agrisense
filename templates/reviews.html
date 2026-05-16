@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}User Reviews - AgriSense{% endblock %}
+{% block header %}Customer Feedback & Reviews{% endblock %}
+
+{% block content %}
+<div class="glass-panel" style="margin-bottom: 2rem; display: flex; align-items: center; justify-content: center; gap: 2rem; padding: 2rem;">
+    <div style="text-align: center;">
+        <h1 style="font-size: 4rem; color: var(--accent-dark); line-height: 1;">{{ avg_rating }}</h1>
+        <div class="star-rating" style="margin-top: 10px;">
+            {% for i in range(1, 6) %}
+                {% if i <= avg_rating|round %}
+                    <i class="fa-solid fa-star" style="font-size: 1.5rem; color: #FFB74D;"></i>
+                {% else %}
+                    <i class="fa-regular fa-star" style="font-size: 1.5rem; color: #FFB74D;"></i>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <p style="margin-top: 15px; color: var(--text-muted); font-size: 1.1rem;">Based on <strong>{{ total }}</strong> global farmer reviews</p>
+    </div>
+</div>
+
+<div class="reviews-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+    {% for review in reviews %}
+    <div class="glass-panel review-card" style="display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <div class="user-info" style="display: flex; align-items: center; gap: 12px;">
+                <img src="https://ui-avatars.com/api/?name=Farmer+{{ loop.index }}&background=random&color=fff" style="width:45px; height:45px; border-radius:50%;" alt="Farmer">
+                <div>
+                    <strong style="display:block;">Verified Farmer {{ loop.index }}</strong>
+                    <small style="color: var(--text-muted);">{{ review.date }}</small>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 12px; margin-left:2px;">
+            {% for i in range(1, 6) %}
+                {% if i <= review.rating %}
+                    <i class="fa-solid fa-star" style="color: #FFB74D; font-size: 1rem;"></i>
+                {% else %}
+                    <i class="fa-regular fa-star" style="color: #FFB74D; font-size: 1rem;"></i>
+                {% endif %}
+            {% endfor %}
+        </div>
+        
+        <p style="color: var(--text-main); line-height: 1.6; font-size: 0.95rem; flex-grow: 1;">
+            {% if review.comment %}
+                "{{ review.comment }}"
+            {% else %}
+                <span style="color:#aaa; font-style:italic;">User left a rating without a comment.</span>
+            {% endif %}
+        </p>
+    </div>
+    {% endfor %}
+    
+    {% if not reviews %}
+    <div style="grid-column: 1/-1; text-align: center; padding: 4rem; background: rgba(255,255,255,0.5); border-radius: 20px;">
+        <i class="fa-regular fa-face-frown-open" style="font-size: 4rem; color: #ddd; margin-bottom: 1rem;"></i>
+        <h3 style="color: var(--text-muted);">No Reviews Yet</h3>
+        <p>You haven't received any feedback from farmers. Click the rate button in the bottom right to add a test review!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

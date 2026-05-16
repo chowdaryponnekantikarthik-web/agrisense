@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Weather & Forecast - AgriSense{% endblock %}
+{% block header %}Regional Weather Data{% endblock %}
+
+{% block content %}
+{% if weather_data %}
+<div class="weather-top">
+    <div class="current-weather glass-panel">
+        <div class="weather-main-info">
+            <i class="fa-solid fa-temperature-half weather-icon-large"></i>
+            <div>
+                <h2>{{ weather_data.current.temperature }}°C</h2>
+                <p>Regional Live GPS Weather</p>
+                <small>Loc: {{ weather_data.location.lat }}, {{ weather_data.location.lon }}</small>
+            </div>
+        </div>
+        <div class="weather-metrics">
+            <div class="metric">
+                <i class="fa-solid fa-droplet"></i>
+                <span>{{ weather_data.current.humidity }}%</span>
+                <small>Humidity</small>
+            </div>
+            <div class="metric">
+                <i class="fa-solid fa-wind"></i>
+                <span>{{ weather_data.current.wind_speed }} km/h</span>
+                <small>Wind</small>
+            </div>
+            <div class="metric">
+                <i class="fa-solid fa-cloud-rain"></i>
+                <span>{{ weather_data.current.precipitation }} mm</span>
+                <small>Rainfall</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="forecast-section">
+    <h3>7-Day Forecast</h3>
+    <div class="forecast-grid">
+        {% for day in weather_data.forecasts %}
+        <div class="forecast-card glass-panel">
+            <h4 class="forecast-date">{{ day.date }}</h4>
+            <div class="forecast-temps">
+                <span class="max-temp"><i class="fa-solid fa-arrow-up"></i> {{ day.max_temp }}°</span>
+                <span class="min-temp"><i class="fa-solid fa-arrow-down"></i> {{ day.min_temp }}°</span>
+            </div>
+            <p class="forecast-rain"><i class="fa-solid fa-umbrella"></i> {{ day.precipitation }} mm</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="glass-panel" style="margin-top:2rem;">
+    <h3 style="margin-bottom: 1rem;">24-Hour Temperature & Humidity Tracking</h3>
+    <canvas id="weatherChart" height="80"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Live Browser GPS Geolocation
+    document.addEventListener("DOMContentLoaded", function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (!urlParams.has('lat') || !urlParams.has('lon')) {
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude.toFixed(4);
+                    const lon = position.coords.longitude.toFixed(4);
+                    window.location.href = `/weather?lat=${lat}&lon=${lon}`;
+                }, function(error) {
+                    console.log("GPS Blocked or Unavailable, safely using defaults.");
+                });
+            }
+        }
+    });
+
+    // Dual-Axis Chart.js Renderer
+    {% if weather_data.chart_data %}
+    const ctx = document.getElementById('weatherChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ weather_data.chart_data.labels | safe }},
+            datasets: [
+                {
+                    label: 'Temperature (°C)',
+                    data: {{ weather_data.chart_data.temps | safe }},
+                    borderColor: '#f57c00', /* Orange-Red for heat */
+                    backgroundColor: 'rgba(245, 124, 0, 0.1)',
+                    yAxisID: 'y',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Humidity (%)',
+                    data: {{ weather_data.chart_data.humidity | safe }},
+                    borderColor: '#0288d1', /* Deep blue for water */
+                    backgroundColor: 'rgba(2, 136, 209, 0.05)',
+                    yAxisID: 'y1',
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+                y: { 
+                    type: 'linear', display: true, position: 'left', 
+                    title: {display: true, text: 'Temperature °C'} 
+                },
+                y1: { 
+                    type: 'linear', display: true, position: 'right', 
+                    grid: {drawOnChartArea: false}, 
+                    title: {display: true, text: 'Relative Humidity %'} 
+                }
+            }
+        }
+    });
+    {% endif %}
+</script>
+
+{% else %}
+<div class="glass-panel" style="text-align: center; padding: 2rem;">
+    <i class="fa-solid fa-triangle-exclamation" style="font-size: 3rem; color: #ffb74d;"></i>
+    <h3>Weather Data Unavailable</h3>
+    <p>Could not fetch data from the Open-Meteo API. Please check your internet connection.</p>
+</div>
+{% endif %}
+{% endblock %}

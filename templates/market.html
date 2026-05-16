@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Market Prices - AgriSense{% endblock %}
+{% block header %}Live Market Prices{% endblock %}
+
+{% block content %}
+<div class="market-container glass-panel">
+    <div class="market-header-actions">
+        <h3>Crop Commodities</h3>
+        <button class="btn-secondary"><i class="fa-solid fa-arrows-rotate"></i> Sync Data</button>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="market-table">
+            <thead>
+                <tr>
+                    <th>Crop Name</th>
+                    <th>Current Price (₹/kg)</th>
+                    <th>Market Location</th>
+                    <th>Trend</th>
+                    <th>Last Updated</th>
+                </tr>
+            </thead>
+            <tbody id="liveMarketTable">
+                <!-- Data will be injected via JS -->
+                <tr><td colspan="5" style="text-align: center;"><i class="fa-solid fa-circle-notch fa-spin"></i> Connecting to Live Exchange...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    async function fetchLiveMarketPrices() {
+        try {
+            const response = await fetch('/api/market/live');
+            const data = await response.json();
+            
+            const tbody = document.getElementById('liveMarketTable');
+            tbody.innerHTML = ''; // Clear rows
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+
+            data.forEach(price => {
+                const tr = document.createElement('tr');
+                
+                // Add color flashing transition
+                tr.className = price.trend === 'up' ? 'flash-up' : 'flash-down';
+                
+                let trendHtml = '';
+                if(price.trend === 'up') {
+                    trendHtml = `<span class="trend up" style="color:var(--accent-light);"><i class="fa-solid fa-arrow-trend-up"></i> + Gains</span>`;
+                } else {
+                    trendHtml = `<span class="trend down" style="color:var(--danger);"><i class="fa-solid fa-arrow-trend-down"></i> - Drops</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td><strong>${price.crop_name}</strong></td>
+                    <td class="price-val" style="font-size: 1.1rem;">₹${price.price_per_kg.toFixed(2)}</td>
+                    <td>${price.market_location}</td>
+                    <td>${trendHtml}</td>
+                    <td><i class="fa-regular fa-clock"></i> ${timeString}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        } catch (err) {
+            console.error("Live Market Feed Offline:", err);
+        }
+    }
+
+    // Ping API every 2 seconds for second-by-second near real-time updates
+    setInterval(fetchLiveMarketPrices, 2000);
+    // Initial fetch
+    fetchLiveMarketPrices();
+</script>
+{% endblock %}
